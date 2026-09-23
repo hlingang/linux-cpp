@@ -24,6 +24,8 @@ template < typename Tp, typename = void > struct _S_check
 /*
 [推倒出来的] 类型模板参数 可以与主模板缺省参数进行偏特化，而不发生冲突。
 */
+//****** 此处的 typename my_void< decltype( std::declval< Tp >().get() ) >::type
+// 只能作为偏特化模板参数存在(因为它是类型模板参数) ******//
 template < typename Tp > struct _S_check< Tp, typename my_void< decltype( std::declval< Tp >().get() ) >::type >
 {
     static const bool value = true;
@@ -42,7 +44,7 @@ template < typename Tp, bool = false > struct _S_check_no_type
 {
     static const bool value = false;
 };
-
+//****** 此处的 std::is_array< Tp >::value 只能作为通用模板参数存在(因为它不是类型模板参数) ******//
 template < typename Tp > struct _S_check_no_type< Tp, std::is_array< Tp >::value >
 {
     static const bool value = true;
