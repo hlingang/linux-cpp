@@ -16,16 +16,20 @@ template < typename... Args > struct my_void
     using type = void;
 };
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-/*
-[推倒出来的] 类型模板参数 可以与主模板缺省参数进行偏特化，而不发生冲突。
-*/
 template < typename Tp, typename = void > struct _S_check
 {
     static const bool value = false;
 };
 
+/*
+[推倒出来的] 类型模板参数 可以与主模板缺省参数进行偏特化，而不发生冲突。
+*/
 template < typename Tp > struct _S_check< Tp, typename my_void< decltype( std::declval< Tp >().get() ) >::type >
+{
+    static const bool value = true;
+};
+
+template < typename Tp > struct _S_check< Tp, int >
 {
     static const bool value = true;
 };
@@ -42,6 +46,20 @@ template < typename Tp, bool = false > struct _S_check_no_type
 template < typename Tp > struct _S_check_no_type< Tp, std::is_array< Tp >::value >
 {
     static const bool value = true;
+};
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// 这个是通用模板 bool 值需要推导而来，而且只能是通用模板，不能是偏特化，因为 bool 值不是类型模板参数
+template < typename Tp, bool = std::is_array< Tp >::value > struct _S_check_no_type_modifyed
+{
+};
+
+template < typename Tp > struct _S_check_no_type_modifyed< Tp, true >
+{
+    static const bool value = true;
+};
+template < typename Tp > struct _S_check_no_type_modifyed< Tp, false >
+{
+    static const bool value = false;
 };
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 int main()
