@@ -1,0 +1,12 @@
+MYLIB_1.0 {
+  global:
+    add;
+    bar;
+    baz;
+  local:
+    *;
+};
+MYLIB_1.1 {
+  global:
+    add;
+} MYLIB_1.0;

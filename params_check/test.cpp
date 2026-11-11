@@ -346,7 +346,7 @@ int main()
     check_ret_call( ( get_params_check_dispatch< false >().operator()< int, int*, const char*, die_handle*, int >(
         5, nullptr, "hello", &__die_handle, 99 ) ) );
     check_ret_call( ( get_params_check_dispatch().operator()< int, int*, const char*, die_handle*, int* >(
-        5, nullptr, "hello", &__die_handle, &ap ) ) );
+        5, nullptr, "hello", &__die_handle, &ap ) ) ); 
     is_convertible_x< int, char, int >();
     __test_type( ( s_test_type ){ .value = 19 } );
 
