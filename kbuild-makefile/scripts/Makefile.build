@@ -1,0 +1,17 @@
+## common build script 
+include $(obj-dir)/Makefile
+CFLAGS := -fPIC
+IFLAGS := -I. -I.. -I./include
+obj-target := $(obj-dir)/built-in.o
+obj-y := $(addprefix $(obj-dir)/,$(obj-y))
+$(obj-target):$(obj-y) 
+	ld -r -o $@ $^
+%.o:%.c FORCE
+	gcc -c $(CFLAGS) -o $@ $< $(IFLAGS)
+all: $(obj-target)
+FORCE:
+.PHONY: clean FORCE
+clean:
+	rm -rf $(obj-target)
+	rm -rf $(obj-y)
+	rm -rf *.o

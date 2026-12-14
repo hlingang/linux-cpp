@@ -1,7 +1,9 @@
-ARCH=$(shell uname -m)
+ARCH := $(shell uname -m)
 PWD := $(shell pwd)
-
 include $(PWD)/.config
+ifneq ($(CONFIG_ARCH),)
+ARCH := $(CONFIG_ARCH)
+endif
 include $(PWD)/arch/$(ARCH)/Makefile     ## 导入arch相关的Makefile 
 ## target 发生覆盖的时候，以最后一次定义为准，但是所有的 target 依赖都会生成
 ## 如果两次指定的target 名称不一样，则最终生成两个目标文件
@@ -16,7 +18,7 @@ all:$(target) $(static-lib) $(shared-lib)
 lib: $(static-lib) $(shared-lib)
 
 $(core-dirs): prepare
-	make -C $(@D)
+	make -f $(PWD)/scripts/Makefile.build obj-dir=$(@D)
 
 $(target):$(core-dirs) test.o
 	gcc -o $@ $^
@@ -34,7 +36,7 @@ define clean_sub_dir
 	for obj_dir in $(core-dirs); do\
 		dir_name=$$(dirname $${obj_dir}); \
 		echo "clean in $${dir_name}"; \
-		make -C $${dir_name} clean; \
+		make -f $(PWD)/scripts/Makefile.build clean obj-dir=$${dir_name}; \
 	done
 	if [ -L $(PWD)/include/asm ]; then \
 		unlink include/asm; \
