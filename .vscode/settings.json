@@ -76,7 +76,9 @@
 		"ranges": "cpp",
 		"semaphore": "cpp",
 		"span": "cpp",
-		"stop_token": "cpp"
+		"stop_token": "cpp",
+		"makefile.*": "makefile",
+		"*.mk": "makefile"
 	},
 	"cmake.ignoreCMakeListsMissing": true,
 	"deepseek-copilot.baseUrl": "https://vastapi.vastaitech.com/v1",
