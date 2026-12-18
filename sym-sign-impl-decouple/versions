@@ -1,0 +1,6 @@
+{
+global:
+    export_api;
+local:
+    *;
+};
