@@ -5,8 +5,6 @@
 #define SC( label, body ) #label "_" #body
 #define DC( _inter, _extern, _body ) \
     extern "C" __typeof__( AC( _inter, _body ) ) AC( _extern, _body ) __attribute__( ( alias( SC( _inter, _body ) ) ) );
-#define __hidden extern "C" __attribute__( ( visibility( "hidden" ) ) )
-
 ///////////////////// internal function declare /////////////////////
-__hidden void AC( __internal, api )();
+extern "C" void AC( __internal, api )();
 #endif
