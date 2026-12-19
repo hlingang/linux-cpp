@@ -5,7 +5,7 @@ all:$(TARGET)
 $(LIB): lib.o
 	gcc -shared -Wl,--version-script=versions -o $@ $^
 $(TARGET): test.o $(LIB)
-	g++ -o $@ test.o -I. -L. -l:$(LIB) -Wl,-rpath='$$ORIGIN'
+	g++ -o $@ test.o -L. -l:$(LIB) -Wl,-rpath='$$ORIGIN'
 %.o:%.cpp FORCE
 	g++ -c -I. -fPIC -o $@ $< 
 
