@@ -9,9 +9,15 @@ $(TARGET): test.o $(LIB)
 %.o:%.cpp FORCE
 	g++ -c -fPIC -o $@ $< 
 
+## 宏定义
+## 每条语句都在一个隔离的进程里面执行 ##
+define clean_funcion
+	rm -rf $(TARGET)
+	rm -rf $(LIB)
+	rm -rf *.o
+endef
+
 .PHONY: all clean FORCE
 all:$(TARGET)
 clean:
-	rm -rf test
-	rm -rf *.so
-	rm -rf *.o
+	$(clean_funcion)

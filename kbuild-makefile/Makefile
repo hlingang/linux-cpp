@@ -32,6 +32,8 @@ $(static-lib): $(core-dirs)
 %.o:%.c FORCE
 	gcc -c -o $@ $< -I. -I./include
 
+####### 宏定义
+# 这个宏定义里面, 必须保证所有语句在同一个进程执行完成
 define clean_sub_dir
 	for obj_dir in $(core-dirs); do\
 		dir_name=$$(dirname $${obj_dir}); \
