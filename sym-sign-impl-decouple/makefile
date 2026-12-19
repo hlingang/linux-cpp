@@ -7,7 +7,7 @@ $(LIB): lib.o
 $(TARGET): test.o $(LIB)
 	g++ -o $@ test.o -I. -L. -l:$(LIB) -Wl,-rpath='$$ORIGIN'
 %.o:%.cpp FORCE
-	g++ -c -fPIC -o $@ $< 
+	g++ -c -I. -fPIC -o $@ $< 
 
 ## 宏定义
 ## 每条语句都在一个隔离的进程里面执行 ##
